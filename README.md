@@ -77,6 +77,8 @@ Dentro de `accounts-service`:
 - `mapper`: conversiones entre entidades y DTOs.
 - `exception`: excepciones y manejo centralizado de errores.
 
+## Project structure
+
 payflow/
 ├── accounts-service/
 │   ├── src/
