@@ -1,0 +1,49 @@
+### Ready-made requests (VS Code "REST Client" extension or IntelliJ HTTP client).
+### Run them top to bottom: each one reuses ids returned by the previous ones.
+
+@host = http://localhost:8081
+
+### 1. Open an account
+# @name createAccount
+POST {{host}}/api/v1/accounts
+Content-Type: application/json
+
+{ "ownerName": "Ana Torres" }
+
+### 2. Deposit 100.00
+# @name deposit
+POST {{host}}/api/v1/accounts/{{createAccount.response.body.id}}/deposits
+Content-Type: application/json
+
+{ "amount": 100.00 }
+
+### 3. Reserve 40.00 (the reference will become the transfer id in Phase 2/3)
+# @name placeHold
+POST {{host}}/api/v1/accounts/{{createAccount.response.body.id}}/holds
+Content-Type: application/json
+
+{ "amount": 40.00, "reference": "demo-transfer-1" }
+
+### 4. Same request again -> 200 and the same hold (idempotent), nothing reserved twice
+POST {{host}}/api/v1/accounts/{{createAccount.response.body.id}}/holds
+Content-Type: application/json
+
+{ "amount": 40.00, "reference": "demo-transfer-1" }
+
+### 5. Check the account: balance 100.00, held 40.00, available 60.00
+GET {{host}}/api/v1/accounts/{{createAccount.response.body.id}}
+
+### 6. Capture the hold -> the 40.00 really leaves the account
+POST {{host}}/api/v1/holds/{{placeHold.response.body.id}}/capture
+
+### 7. Try to reserve more than available -> 422 INSUFFICIENT_FUNDS
+POST {{host}}/api/v1/accounts/{{createAccount.response.body.id}}/holds
+Content-Type: application/json
+
+{ "amount": 1000.00, "reference": "demo-transfer-2" }
+
+### 8. Validation error -> 400 with the list of invalid fields
+POST {{host}}/api/v1/accounts/{{createAccount.response.body.id}}/deposits
+Content-Type: application/json
+
+{ "amount": -5 }

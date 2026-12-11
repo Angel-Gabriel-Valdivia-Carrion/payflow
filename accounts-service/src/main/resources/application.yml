@@ -1,0 +1,36 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: accounts-service
+  datasource:
+    # Defaults match "docker compose up -d postgres-accounts" (host port 5433).
+    # Inside docker-compose the service overrides them with environment variables.
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/accounts}
+    username: ${DB_USER:payflow}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false          # no lazy loading during JSON serialization
+    hibernate:
+      ddl-auto: validate         # the schema belongs to Flyway; Hibernate only checks it matches
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
