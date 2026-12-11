@@ -77,31 +77,6 @@ Dentro de `accounts-service`:
 - `mapper`: conversiones entre entidades y DTOs.
 - `exception`: excepciones y manejo centralizado de errores.
 
-## Project structure
-
-payflow/
-├── accounts-service/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/payflow/accounts/
-│   │   │   │   ├── config/
-│   │   │   │   ├── controller/
-│   │   │   │   ├── domain/
-│   │   │   │   ├── dto/
-│   │   │   │   ├── exception/
-│   │   │   │   ├── mapper/
-│   │   │   │   ├── repository/
-│   │   │   │   └── service/
-│   │   │   └── resources/
-│   │   │       └── db/migration/
-│   │   └── test/
-│   └── pom.xml
-├── docs/
-│   └── adr/
-├── docker-compose.yml
-├── .env.example
-└── README.md
-
 ## Ejecución
 
 ### Requisitos
